@@ -1,0 +1,47 @@
+{% extends "users/base.html" %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+<div class="card form-container profile-container">
+    
+    <div class="success-header">
+        <span class="icon-large">✅</span>
+        <h2>Login Successful!</h2>
+        <p>Welcome back to your personalized dashboard.</p>
+    </div>
+    
+    <div class="profile-details-grid">
+        <div class="info-card">
+            <span class="info-icon">👤</span>
+            <p class="info-label">Username</p>
+            <p class="info-value">{{ user.username }}</p>
+        </div>
+        
+        <div class="info-card">
+            <span class="info-icon">📧</span>
+            <p class="info-label">Email Address</p>
+            <p class="info-value">{{ user.email|default:"Not Provided" }}</p>
+        </div>
+        
+        <div class="info-card">
+            <span class="info-icon">🗓️</span>
+            <p class="info-label">Member Since</p>
+            <p class="info-value">{{ user.date_joined|date:"M j, Y" }}</p>
+        </div>
+        
+        <div class="info-card">
+            <span class="info-icon">⏱️</span>
+            <p class="info-label">Last Login</p>
+            <p class="info-value">{{ user.last_login|date:"g:i A, M j"|default:"First Login" }}</p>
+        </div>
+    </div>
+    
+    <hr>
+    
+    <a href="{% url 'logout' %}" class="btn-primary logout-link">
+        <span class="icon-small">➡️</span> Log Out Securely
+    </a>
+    
+</div>
+{% endblock %}

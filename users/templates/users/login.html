@@ -1,0 +1,24 @@
+{% extends "users/base.html" %}
+{% load crispy_forms_tags %} {% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="card form-container">
+    <h2>Welcome Back!</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% for error in field.errors %}
+                    <p class="error-message">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn-primary">Login</button>
+    </form>
+    <p class="alt-link">
+        Don't have an account? <a href="{% url 'register' %}">Sign Up</a>
+    </p>
+</div>
+{% endblock %}
